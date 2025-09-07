@@ -1,0 +1,60 @@
+-- Create the GUI
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "SkipTimerGUI"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 200, 0, 100)
+frame.Position = UDim2.new(0, 20, 0, 20)
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+frame.Parent = screenGui
+
+local toggleButton = Instance.new("TextButton")
+toggleButton.Size = UDim2.new(0, 180, 0, 40)
+toggleButton.Position = UDim2.new(0, 10, 0, 10)
+toggleButton.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+toggleButton.TextColor3 = Color3.new(1, 1, 1)
+toggleButton.Text = "Turn Skip ON"
+toggleButton.Parent = frame
+
+local statusLabel = Instance.new("TextLabel")
+statusLabel.Size = UDim2.new(0, 180, 0, 30)
+statusLabel.Position = UDim2.new(0, 10, 0, 60)
+statusLabel.BackgroundTransparency = 1
+statusLabel.TextColor3 = Color3.new(1, 1, 1)
+statusLabel.Text = "Status: OFF"
+statusLabel.Parent = frame
+
+-- Script variables
+local skipEnabled = false
+
+-- Simulated timer (can be replaced with actual logic)
+local function startTimer()
+	while true do
+		for i = 10, 0, -1 do
+			if skipEnabled then
+				print("Timer skipped!")
+				break
+			end
+			print("Time left: " .. i)
+			wait(1)
+		end
+		wait(2)
+	end
+end
+
+-- Toggle logic
+toggleButton.MouseButton1Click:Connect(function()
+	skipEnabled = not skipEnabled
+	if skipEnabled then
+		toggleButton.Text = "Turn Skip OFF"
+		statusLabel.Text = "Status: ON"
+	else
+		toggleButton.Text = "Turn Skip ON"
+		statusLabel.Text = "Status: OFF"
+	end
+end)
+
+-- Start the timer loop
+task.spawn(startTimer)
